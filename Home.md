@@ -1,4 +1,6 @@
-# wayweather
+## Introduction
+
+Welcome to wayweather wiki!
 
 wayweather was a script that I made for waybar for pulling weather data from OpenMeteo.
 When I finally pushed myself to publish it, it quickly went out of the main scope.
