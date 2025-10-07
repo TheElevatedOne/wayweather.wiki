@@ -1,1 +1,1 @@
-## Welcome to WayWeather wiki
+# Welcome to WayWeather Wiki
