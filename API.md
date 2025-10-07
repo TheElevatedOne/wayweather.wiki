@@ -159,3 +159,7 @@ Wind Gusts: ${WTHR_ARR["WIND_G"]}"
 ```
 
 The Text is what is visible in Waybar and Tooltip when hovering the module.
+
+## Daemon
+
+This is work in progress
