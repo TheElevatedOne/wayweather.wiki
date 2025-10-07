@@ -9,7 +9,7 @@ So I added features, more and more and now it's quite large. Not done tho xd.
 ## Sections
 1. [**API**](https://github.com/TheElevatedOne/wayweather/wiki/API) - `--get`, `--print` and the api parser function, later `--daemon`
 2. [**Config**](https://github.com/TheElevatedOne/wayweather/wiki/Config) - `--set`, `--reset` and the config system
-3. Locations - partially `--set`, `--load`, `--set-default`, later `--delete`
+3. [**Locations**](https://github.com/TheElevatedOne/wayweather/wiki/Locations) - partially `--set`, `--load`, `--set-default`, later `--delete`
 
 ## Information
 
