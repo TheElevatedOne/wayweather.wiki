@@ -66,7 +66,7 @@ The locations are saved with default being false and ordered by number of locati
 
 The loading of locations is done by listing them and selecting from the list.
 
-```
+```bash
     for index in $(seq 0 "$(($(echo "$JSON" | jq length) - 1))"); do
       UNITS="$(if [[ $(echo "$JSON" | jq ".[\"$index\"].units") == '"met"' ]]; then echo "°C, mm, km/h"; else echo "°F, inch, mph"; fi)"
       echo "[$index]\
