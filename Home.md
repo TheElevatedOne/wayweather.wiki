@@ -6,6 +6,11 @@ wayweather was a script that I made for waybar for pulling weather data from Ope
 When I finally pushed myself to publish it, it quickly went out of the main scope.
 So I added features, more and more and now it's quite large. Not done tho xd.
 
+## Sections
+1. [**API**](https://github.com/TheElevatedOne/wayweather/wiki/API) - `--get`, `--print` and the api parser function, later `--daemon`
+2. [**Config**](https://github.com/TheElevatedOne/wayweather/wiki/Config) - `--set`, `--reset` and the config system
+3. Locations - partially `--set`, `--load`, `--set-default`, later `--delete`
+
 ## Information
 
 This is the help page of the script:
@@ -40,10 +45,3 @@ OPTIONS:
 It shows you basic information about the arguments.
 But you can get more information by typing `<option> --help`, so something like `--set --help` will print information on the `--set` argument.
 I also added double help for the funsies, eg. `--help --help`. It brings you to the wiki.
-
-I will be separating arguments into sections for easier navigation, I will also show code and explain it.
-
-## Sections
-1. [**API**](https://github.com/TheElevatedOne/wayweather/wiki/API) - `--get`, `--print` and the api parser function, later `--daemon`
-2. Config - `--set`, `--reset` and the config system
-3. Locations - partially `--set`, `--load`, `--set-default`, later `--delete`
