@@ -44,6 +44,6 @@ I also added double help for the funsies, eg. `--help --help`. It brings you to 
 I will be separating arguments into sections for easier navigation, I will also show code and explain it.
 
 ## Sections
-1. API - `--get`, `--print` and the api parser function, later `--daemon`
+1. [**API**](https://github.com/TheElevatedOne/wayweather/wiki/API) - `--get`, `--print` and the api parser function, later `--daemon`
 2. Config - `--set`, `--reset` and the config system
 3. Locations - partially `--set`, `--load`, `--set-default`, later `--delete`
