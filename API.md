@@ -162,4 +162,86 @@ The Text is what is visible in Waybar and Tooltip when hovering the module.
 
 ## Daemon
 
-This is work in progress
+The daemon is a looping system printing waybar json on config change.
+
+```
+> wayweather [-w/--daemon] [OPTIONS]
+
+OPTIONS:
+  --no-icon       Disables the weather icon
+                  from NerdFonts
+  --location=NUM  Expects a location ID from --list
+                  Will load the location into
+                  config and use it
+  --timer=NUM     Expects the amount of seconds
+                  the daemon should wait before
+                  checking changes in config
+                  Default: 15, Recommended: 5 - 30
+
+Runs a loop with the same components as --get but
+checks changes in the config so the API is not
+polled every time.
+The check is done in three parts, so that is has
+redundancy and has a 15 minute timer for API
+updates.
+Returns a stream of waybar parsable JSON strings.
+```
+
+You can change the default location via an ID from `--load` and change the config checking timer.
+
+The location check is just an integer checker with existence checker, that later run load with the ID
+
+```bash
+    location=*)
+      LOCATION="${i#*=}"
+      if [[ "$LOCATION" =~ ^[0-9]+$ ]]; then
+        ID=false
+        for key in $(cat "$SAVE_PATH" | jq -rc 'keys | @sh' | tr -d \'); do
+          if [[ "$LOCATION" -eq "$key" ]]; then
+            ID=true
+          fi
+        done
+        if $ID; then
+          load_loc "$LOCATION"
+        fi
+      fi
+```
+
+The checker uses three step process, so that it catches the config change every time. It is just a few comparisons in a config history array.
+There is also a loop checking if the next quarter hour has passed for api pulling.
+
+```bash
+    unset HISTORY
+    declare -A HISTORY
+    HISTORY["0"]="NONE"
+    HISTORY["1"]="NONE"
+    HISTORY["2"]="NONE"
+    UPDATE=false
+
+    .......
+
+    while true; do
+      HISTORY["0"]="$(cat "$CONF_PATH")"
+      if [[ "${HISTORY["1"]}" != "NONE" && "${HISTORY["2"]}" != "NONE" ]] && [[ "${HISTORY["0"]}" != "${HISTORY["1"]}" || "${HISTORY["0"]}" != "${HISTORY["2"]}" || "${HISTORY["1"]}" != "${HISTORY["2"]}" ]]; then
+        break
+      fi
+      sleep "$((SLEEP / 2))s"
+      HISTORY["1"]="$(cat "$CONF_PATH")"
+      if [[ "${HISTORY["2"]}" != "NONE" ]] && [[ "${HISTORY["0"]}" != "${HISTORY["1"]}" || "${HISTORY["0"]}" != "${HISTORY["2"]}" || "${HISTORY["1"]}" != "${HISTORY["2"]}" ]]; then
+        break
+      fi
+      sleep "$((SLEEP / 2))s"
+      HISTORY["2"]="$(cat "$CONF_PATH")"
+      if [[ "${HISTORY["0"]}" != "${HISTORY["1"]}" || "${HISTORY["0"]}" != "${HISTORY["2"]}" || "${HISTORY["1"]}" != "${HISTORY["2"]}" ]]; then
+        break
+      fi
+      for i in $(seq 0 4); do
+        if [[ "$(($(date +"%M") - $((15 * i))))" == "0" ]]; then
+          UPDATE=true
+        fi
+      done
+      if $UPDATE; then
+        break
+      fi
+    done
+```
