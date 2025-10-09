@@ -129,3 +129,32 @@ Then you select the one you want default and it checks.
     fi
   fi
 ```
+
+## `--delete` or Deleting Locations
+
+```
+> wayweather [-d/--delete] [OPTIONS]
+
+OPTIONS:
+  -y, --yes       Auto confirms deletion of a
+                  location
+  ID              Expects a location ID from --list
+                  Will delete specific location
+
+Deletes saved locations via either an argument (ID)
+or via a selection.
+By default, deleting requires a confirmation (Y/n).
+Adding argument --yes skips the confirmation and
+auto accepts it.
+```
+
+It has a confirmation for UX but can be overriden. You can also input a location ID for deleting without interaction.
+
+When deleting, if the selected ID is the last, it just deletes it. But if the ID is anything else, it goes through the rest of the ID's and moves them in the JSON so that the ID's do not have a missing ID between them.
+
+```bash
+      DELETE="$(echo "$JSON" | jq "del(.[\"$LOCATION_ID\"])")"
+      for id in $(seq "$((LOCATION_ID + 1))" "$(($(echo "$JSON" | jq length) - 1))"); do
+        DELETE="$(echo "$DELETE" | jq -S ". += {\"$((id - 1))\": $(echo "$DELETE" | jq -c ".[\"$id\"]")}")"
+        DELETE="$(echo "$DELETE" | jq "del(.[\"$id\"])")"
+```
